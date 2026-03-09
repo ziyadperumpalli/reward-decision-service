@@ -1,0 +1,39 @@
+policy_version: "1.0.0"
+
+# Weighted probability for reward type selection
+reward_type_weights:
+  XP: 0.5
+  CHECKOUT: 0.3
+  GOLD: 0.2
+
+# XP calculation parameters
+xp:
+  xp_per_rupee: 0.1
+  max_xp_per_txn: 500
+
+# Persona-based XP multipliers
+persona_multipliers:
+  NEW: 2.0
+  RETURNING: 1.5
+  POWER: 1.0
+
+# Daily Customer Acquisition Cost cap per persona (in rupees)
+daily_cac_cap:
+  NEW: 500
+  RETURNING: 300
+  POWER: 200
+
+# Monetary reward value as percentage of transaction amount
+reward_value_pct:
+  CHECKOUT: 0.02
+  GOLD: 0.05
+
+# Feature flags
+feature_flags:
+  prefer_xp_mode: false
+  cooldown_on_last_reward: true
+  cooldown_seconds: 60
+
+# Idempotency configuration
+idempotency:
+  ttl_seconds: 86400
