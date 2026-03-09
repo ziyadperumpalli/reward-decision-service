@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, Request
 
-from src.models import RewardRequest, RewardResponse
+from src.schema.models import RewardRequest, RewardResponse
 
 router = APIRouter(prefix="/reward", tags=["Reward"])
 

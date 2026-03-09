@@ -3,8 +3,8 @@
 import pytest
 from datetime import datetime, timezone
 
-from src.models import RewardRequest
-from src.services.cac_service import CACService
+from src.schema.models import RewardRequest
+from src.utils.cac_service import CACService
 from src.services.reward_service import RewardService
 
 

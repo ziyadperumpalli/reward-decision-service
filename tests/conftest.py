@@ -4,10 +4,10 @@ import pytest
 import pytest_asyncio
 
 from src.cache.memory_cache import MemoryCache
-from src.config import PolicyConfig, XPConfig, FeatureFlags, IdempotencyConfig
-from src.services.cac_service import CACService
-from src.services.persona_service import PersonaService
-from src.services.policy_engine import PolicyEngine
+from src.core.config import PolicyConfig, XPConfig, FeatureFlags, IdempotencyConfig
+from src.utils.cac_service import CACService
+from src.utils.persona_service import PersonaService
+from src.utils.policy_engine import PolicyEngine
 from src.services.reward_service import RewardService
 
 

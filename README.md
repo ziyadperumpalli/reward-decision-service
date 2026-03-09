@@ -134,7 +134,7 @@ reward-decision-service/
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/reward-decision-service.git
+git clone https://github.com/ziyadperumpalli/reward-decision-service.git
 cd reward-decision-service
 
 # Start the service (app + Redis)
@@ -176,8 +176,8 @@ uvicorn src.main:app --reload
 | `REDIS_ENABLED` | `true` | Set `false` to use in-memory cache |
 | `WORKERS` | `4` | Number of Uvicorn worker processes |
 | `LOG_LEVEL` | `info` | Logging level |
-| `POLICY_CONFIG_PATH` | `config/policy.yaml` | Path to policy config file |
-| `PERSONA_DATA_PATH` | `config/personas.json` | Path to persona mock data |
+| `POLICY_CONFIG_PATH` | `src/core/policy.yaml` | Path to policy config file |
+| `PERSONA_DATA_PATH` | `src/core/persona.json` | Path to persona mock data |
 
 ---
 
@@ -262,7 +262,7 @@ Health check endpoint.
 
 ## ⚙ Configuration
 
-All policy rules are defined in `config/policy.yaml`:
+All policy rules are defined in `src/core/policy.yaml`:
 
 ```yaml
 policy_version: "1.0.0"
@@ -391,7 +391,12 @@ pip install locust
 # Run load test
 locust -f loadtests/locustfile.py --host=http://localhost:8000 \
        --users 100 --spawn-rate 20 --run-time 60s --headless
+
+# To run through the terminal 
+locust -f loadtests/locustfile.py --host=http://localhost:8000 \
+  --users 100 --spawn-rate 20 --run-time 60s --headless
 ```
+
 
 ### Performance Targets
 

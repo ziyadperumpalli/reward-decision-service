@@ -3,8 +3,8 @@
 import pytest
 from datetime import datetime, timezone
 
-from src.models import RewardRequest
-from src.services.policy_engine import PolicyEngine
+from src.schema.models import RewardRequest
+from src.utils.policy_engine import PolicyEngine
 from src.services.reward_service import RewardService
 
 

@@ -9,11 +9,11 @@ from fastapi.responses import ORJSONResponse
 from src.api.v1.reward import router as reward_v1_router
 from src.cache.memory_cache import MemoryCache
 from src.cache.redis_cache import RedisCache
-from src.config import get_settings, load_policy_config
-from src.models import HealthResponse
-from src.services.cac_service import CACService
-from src.services.persona_service import PersonaService
-from src.services.policy_engine import PolicyEngine
+from src.core.config import get_settings, load_policy_config
+from src.schema.models import HealthResponse
+from src.utils.cac_service import CACService
+from src.utils.persona_service import PersonaService
+from src.utils.policy_engine import PolicyEngine
 from src.services.reward_service import RewardService
 
 logger = logging.getLogger(__name__)

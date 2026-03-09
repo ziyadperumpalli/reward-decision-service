@@ -3,7 +3,7 @@
 import pytest
 from datetime import datetime, timezone
 
-from src.models import RewardRequest
+from src.schema.models import RewardRequest
 from src.services.reward_service import RewardService
 
 

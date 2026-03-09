@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from typing import Optional
 
 from src.cache.base import CacheBackend
-from src.config import PolicyConfig
+from src.core.config import PolicyConfig
 
 logger = logging.getLogger(__name__)
 

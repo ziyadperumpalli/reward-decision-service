@@ -7,11 +7,11 @@ from uuid import UUID, uuid5, NAMESPACE_URL
 import orjson
 
 from src.cache.base import CacheBackend
-from src.config import PolicyConfig
-from src.models import RewardRequest, RewardResponse
-from src.services.cac_service import CACService
-from src.services.persona_service import PersonaService
-from src.services.policy_engine import PolicyEngine
+from src.core.config import PolicyConfig
+from src.schema.models import RewardRequest, RewardResponse
+from src.utils.cac_service import CACService
+from src.utils.persona_service import PersonaService
+from src.utils.policy_engine import PolicyEngine
 
 logger = logging.getLogger(__name__)
 

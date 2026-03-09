@@ -16,8 +16,8 @@ class Settings(BaseSettings):
     redis_enabled: bool = True
     workers: int = 4
     log_level: str = "info"
-    policy_config_path: str = "config/policy.yaml"
-    persona_data_path: str = "config/personas.json"
+    policy_config_path: str = "src/core/policy.yaml"
+    persona_data_path: str = "src/core/persona.json"
 
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
 
