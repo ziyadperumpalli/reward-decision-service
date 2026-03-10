@@ -81,15 +81,18 @@ reward-decision-service/
 ├── .gitignore                  # Comprehensive gitignore
 ├── README.md                   # This file
 │
-├── config/
-│   ├── policy.yaml             # Reward policy configuration
-│   └── personas.json           # Mocked persona data
-│
 ├── src/
 │   ├── __init__.py
 │   ├── main.py                 # FastAPI app entry point + lifespan
-│   ├── config.py               # Settings & policy config loader
-│   ├── models.py               # Pydantic request/response schemas
+│   │
+│   ├── core/
+│   │   ├── config.py           # Settings & policy config loader
+│   │   ├── policy.yaml         # Reward policy configuration
+│   │   └── persona.json        # Mocked persona data
+│   │
+│   ├── schema/
+│   │   ├── __init__.py
+│   │   └── models.py           # Pydantic request/response schemas
 │   │
 │   ├── api/
 │   │   ├── __init__.py
@@ -99,7 +102,10 @@ reward-decision-service/
 │   │
 │   ├── services/
 │   │   ├── __init__.py
-│   │   ├── reward_service.py   # Core reward decision logic
+│   │   └── reward_service.py   # Core reward decision logic
+│   │
+│   ├── utils/
+│   │   ├── __init__.py
 │   │   ├── policy_engine.py    # Policy evaluation engine
 │   │   ├── persona_service.py  # Persona lookup (mocked)
 │   │   └── cac_service.py      # Daily CAC cap tracking
@@ -307,7 +313,7 @@ idempotency:
 |---|---|
 | First request | Compute reward, cache result, return response |
 | Repeated request | Return cached response immediately |
-| TTL | Configurable (default 24h) via `policy.yaml` |
+| TTL | Configurable (default 24h) via `src/core/policy.yaml` |
 | Deterministic UUID | `decision_id` is derived from the idempotency key using `uuid5`, so it's always identical for the same input |
 
 ---
@@ -426,12 +432,6 @@ Documented bottlenecks and potential improvements:
 5. **Timezone** – All timestamps are processed in UTC.
 6. **CAC cap resets at midnight UTC** – Daily cap tracking uses UTC date boundaries.
 7. **No authentication** – The service trusts incoming requests. Auth would be handled by an API gateway in production.
-
----
-
-## 📜 License
-
-MIT
 
 ---
 
